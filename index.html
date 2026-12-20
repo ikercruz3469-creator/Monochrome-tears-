@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,6 +14,7 @@ body {
   margin: 0;
   background: #000;
   overflow: hidden;
+  font-family: Arial, sans-serif;
 }
 
 #room {
@@ -26,6 +26,39 @@ body {
   position: relative;
 }
 
+#warning {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+#warning h1 {
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+#warning p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+#warning button {
+  margin-top: 25px;
+  padding: 14px 35px;
+  background: white;
+  color: black;
+  border: none;
+  font-size: 16px;
+}
+
 .arrows {
   position: absolute;
   bottom: 25px;
@@ -33,10 +66,11 @@ body {
   width: 100%;
   display: flex;
   justify-content: center;
-  gap: 35px;
+  align-items: center;
+  gap: 30px;
 }
 
-button {
+.arrows button {
   width: 55px;
   height: 55px;
   background: #000b;
@@ -50,6 +84,13 @@ button {
 
 <body>
 
+<div id="warning">
+  <h1>MONOCHROME TEARS</h1>
+  <p>⚠️ ADVERTENCIA</p>
+  <p>Juega con el teléfono acostado...<br>o verás.</p>
+  <button onclick="startGame()">CONTINUAR</button>
+</div>
+
 <div id="room">
   <div class="arrows" id="arrows"></div>
 </div>
@@ -59,30 +100,52 @@ const rooms = {
   inicio: {
     image: "IMG_20261219_233056.jpg",
     exits: [
-      ["⬆", "pasillo"]
+      ["➡", "pasillo"]
     ]
   },
 
   pasillo: {
-    image: "",
+    image: "NOMBRE_DE_LA_SEGUNDA_FOTO.jpg",
     exits: [
       ["⬅", "inicio"],
+      ["⬆", "sala"],
       ["➡", "crawler"]
     ]
   },
 
   crawler: {
-    image: "",
+    image: "NOMBRE_DE_LA_TERCERA_FOTO.jpg",
     exits: [
       ["⬅", "pasillo"]
+    ]
+  },
+
+  sala: {
+    image: "NOMBRE_DE_LA_CUARTA_FOTO.jpg",
+    exits: [
+      ["⬇", "pasillo"],
+      ["➡", "tienda"]
+    ]
+  },
+
+  tienda: {
+    image: "NOMBRE_DE_LA_QUINTA_FOTO.jpg",
+    exits: [
+      ["⬅", "sala"]
     ]
   }
 };
 
 let current = "inicio";
 
+function startGame() {
+  document.getElementById("warning").style.display = "none";
+  showRoom();
+}
+
 function showRoom() {
   const room = rooms[current];
+
   document.getElementById("room").style.backgroundImage =
     room.image ? `url('${room.image}')` : "none";
 
@@ -92,15 +155,15 @@ function showRoom() {
   room.exits.forEach(([symbol, destination]) => {
     const button = document.createElement("button");
     button.textContent = symbol;
+
     button.onclick = () => {
       current = destination;
       showRoom();
     };
+
     arrows.appendChild(button);
   });
 }
-
-showRoom();
 </script>
 
 </body>
