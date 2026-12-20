@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monochrome Tears</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: 5px;
+  margin: 25px 0;
+}
+
+#room {
+  width: 100%;
+  height: 65vh;
+  min-height: 300px;
+  background: #111;
+  border: 2px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#room::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    #ffffff08 4px
+  );
+  pointer-events: none;
+}
+
+#roomName {
+  font-size: 22px;
+  letter-spacing: 3px;
+  z-index: 1;
+}
+
+#directions {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px;
+}
+
+button {
+  background: black;
+  color: white;
+  border: 2px solid white;
+  padding: 15px 25px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+button:active {
+  background: white;
+  color: black;
+}
+
+#message {
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="room">
+</div>
+
+<div id="directions"></div>
+
+<p id="message">Explore the house...</p>
+
+<script>
+let currentRoom = "inicio";
+
+const rooms = {
+  inicio: {
+    name: "CUARTO IZQUIERDO",
+    exits: [
+      ["⬆️", "pasillo"]
+    ]
+  },
+
+  pasillo: {
+    name: "PASILLO",
+    exits: [
+      ["⬅️", "inicio"],
+      ["➡️", "crawler"]
+    ]
+  },
+
+  crawler: {
+    name: "CUARTO DERECHO",
+    exits: [
+      ["⬅️", "pasillo"]
+    ]
+  }
+};
+
+function move(destination) {
+  currentRoom = destination;
+  showRoom();
+}
+
+function showRoom() {
+  const room = rooms[currentRoom];
+
+  document.getElementById("roomName").textContent =
+    room.name;
+
+  const directions = document.getElementById("directions");
+  directions.innerHTML = "";
+
+  room.exits.forEach(exit => {
+    const button = document.createElement("button");
+    button.textContent = exit[0];
+    button.onclick = () => move(exit[1]);
+    directions.appendChild(button);
+  });
+}
+
+showRoom();
+</script>
+
+</body>
+</html>
