@@ -13,135 +13,90 @@
 
 body {
   margin: 0;
-  background: black;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-
-h1 {
-  font-size: 24px;
-  letter-spacing: 5px;
-  margin: 25px 0;
-}
-
-#room {
-  width: 100%;
-  height: 65vh;
-  min-height: 300px;
-  background: #111;
-  border: 2px solid white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+  background: #000;
   overflow: hidden;
 }
 
-#room::before {
-  content: "";
+#room {
+  width: 100vw;
+  height: 100vh;
+  background: #111;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.arrows {
   position: absolute;
+  bottom: 25px;
+  left: 0;
   width: 100%;
-  height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    #ffffff08 4px
-  );
-  pointer-events: none;
-}
-
-#roomName {
-  font-size: 22px;
-  letter-spacing: 3px;
-  z-index: 1;
-}
-
-#directions {
   display: flex;
   justify-content: center;
-  gap: 25px;
-  margin: 25px;
+  gap: 35px;
 }
 
 button {
-  background: black;
+  width: 55px;
+  height: 55px;
+  background: #000b;
   color: white;
-  border: 2px solid white;
-  padding: 15px 25px;
+  border: 1px solid white;
+  border-radius: 50%;
   font-size: 25px;
-  cursor: pointer;
-}
-
-button:active {
-  background: white;
-  color: black;
-}
-
-#message {
-  color: #aaa;
-  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-
 <div id="room">
+  <div class="arrows" id="arrows"></div>
 </div>
 
-<div id="directions"></div>
-
-<p id="message">Explore the house...</p>
-
 <script>
-let currentRoom = "inicio";
-
 const rooms = {
   inicio: {
-    name: "CUARTO IZQUIERDO",
+    image: "",
     exits: [
-      ["⬆️", "pasillo"]
+      ["⬆", "pasillo"]
     ]
   },
 
   pasillo: {
-    name: "PASILLO",
+    image: "",
     exits: [
-      ["⬅️", "inicio"],
-      ["➡️", "crawler"]
+      ["⬅", "inicio"],
+      ["➡", "crawler"]
     ]
   },
 
   crawler: {
-    name: "CUARTO DERECHO",
+    image: "",
     exits: [
-      ["⬅️", "pasillo"]
+      ["⬅", "pasillo"]
     ]
   }
 };
 
-function move(destination) {
-  currentRoom = destination;
-  showRoom();
-}
+let current = "inicio";
 
 function showRoom() {
-  const room = rooms[currentRoom];
+  const room = rooms[current];
+  document.getElementById("room").style.backgroundImage =
+    room.image ? `url('${room.image}')` : "none";
 
-  document.getElementById("roomName").textContent =
-    room.name;
+  const arrows = document.getElementById("arrows");
+  arrows.innerHTML = "";
 
-  const directions = document.getElementById("directions");
-  directions.innerHTML = "";
-
-  room.exits.forEach(exit => {
+  room.exits.forEach(([symbol, destination]) => {
     const button = document.createElement("button");
-    button.textContent = exit[0];
-    button.onclick = () => move(exit[1]);
-    directions.appendChild(button);
+    button.textContent = symbol;
+    button.onclick = () => {
+      current = destination;
+      showRoom();
+    };
+    arrows.appendChild(button);
   });
 }
 
@@ -150,3 +105,4 @@ showRoom();
 
 </body>
 </html>
+
