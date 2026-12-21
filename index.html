@@ -97,7 +97,7 @@ body {
 
 <audio
   id="shopMusic"
-  src="tienda.mp3"
+  src="MERRYWEATHER'S%20THEME%20_%20Bear%20(Alpha)%20-%20Downloaded%20from%20Zolotube.com.mp3"
   loop
   preload="auto">
 </audio>
@@ -155,11 +155,8 @@ const crawlerVideo =
 const shopMusic = document.getElementById("shopMusic");
 
 function startGame() {
-
   document.getElementById("warning").style.display = "none";
-
   showRoom();
-
 }
 
 function showRoom() {
@@ -170,19 +167,15 @@ function showRoom() {
     `url('${room.image}')`;
 
   const arrows = document.getElementById("arrows");
-
   arrows.innerHTML = "";
 
   // Música exclusiva de la tienda
-
   if (current === "tienda") {
 
     if (shopMusic.paused) {
-
       shopMusic.play().catch(error => {
         console.log("Error al reproducir la música:", error);
       });
-
     }
 
   } else {
@@ -193,27 +186,19 @@ function showRoom() {
   }
 
   // Encuentro Crawler
-
   if (current === "crawler") {
-
     startCrawlerEncounter();
-
     return;
-
   }
 
   room.exits.forEach(([symbol, destination]) => {
 
     const button = document.createElement("button");
-
     button.textContent = symbol;
 
     button.onclick = () => {
-
       current = destination;
-
       showRoom();
-
     };
 
     arrows.appendChild(button);
@@ -231,9 +216,7 @@ function startCrawlerEncounter() {
   document.getElementById("arrows").innerHTML = "";
 
   setTimeout(() => {
-
     window.location.href = crawlerVideo;
-
   }, 9000);
 
 }
