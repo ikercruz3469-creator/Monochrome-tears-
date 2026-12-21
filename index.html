@@ -78,18 +78,6 @@ body {
   border-radius: 50%;
   font-size: 25px;
 }
-
-#message {
-  position: fixed;
-  inset: 0;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 25px;
-  background: #0005;
-  z-index: 10;
-}
 </style>
 </head>
 
@@ -105,8 +93,6 @@ body {
 <div id="room">
   <div class="arrows" id="arrows"></div>
 </div>
-
-<div id="message">...</div>
 
 <script>
 const rooms = {
@@ -146,9 +132,8 @@ const rooms = {
 let current = "inicio";
 let encounterRunning = false;
 
-// Añadiremos aquí las direcciones correctas.
-const crawlerVideo = "https://youtu.be/9XHGbpCUDLg?si=04jIVFW7jAiirmMj";
-const crawlerSound = "NOMBRE_DEL_SONIDO.mp3";
+const crawlerVideo =
+  "https://youtu.be/9XHGbpCUDLg?si=zmstXmTZ0SV5NsZU";
 
 function startGame() {
   document.getElementById("warning").style.display = "none";
@@ -174,48 +159,22 @@ function showRoom() {
     button.textContent = symbol;
 
     button.onclick = () => {
-      if (destination === "crawler") {
-        const tab = window.open("about:blank", "_blank");
-        current = destination;
-        showRoom();
-        startCrawlerEncounter(tab);
-      } else {
-        current = destination;
-        showRoom();
-      }
+      current = destination;
+      showRoom();
     };
 
     arrows.appendChild(button);
   });
 }
 
-function startCrawlerEncounter(tab = null) {
+function startCrawlerEncounter() {
   if (encounterRunning) return;
+
   encounterRunning = true;
-
-  const message = document.getElementById("message");
-  message.style.display = "flex";
-
-  // El encuentro dura 9 segundos.
-  setTimeout(() => {
-    // Sonido inquietante en el segundo 7.
-    if (crawlerSound !== "NOMBRE_DEL_SONIDO.mp3") {
-      const sound = new Audio(crawlerSound);
-      sound.play().catch(() => {});
-    }
-  }, 7000);
+  document.getElementById("arrows").innerHTML = "";
 
   setTimeout(() => {
-    message.style.display = "none";
-    encounterRunning = false;
-
-    if (tab && crawlerVideo !== "PEGA_AQUI_EL_ENLACE_DE_YOUTUBE") {
-      tab.location.href = crawlerVideo;
-    } else if (tab) {
-      tab.close();
-    }
-
-    showRoom();
+    window.location.href = crawlerVideo;
   }, 9000);
 }
 </script>
