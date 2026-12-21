@@ -213,6 +213,7 @@ body {
 
 </div>
 
+<!-- Música de la tienda -->
 <audio
   id="shopMusic"
   src="MERRYWEATHER'S%20THEME%20_%20Bear%20(Alpha)%20-%20Downloaded%20from%20Zolotube.com.mp3"
@@ -220,7 +221,7 @@ body {
   preload="auto">
 </audio>
 
-<!-- SONIDO DEL CRAWLER -->
+<!-- Grito del Crawler -->
 <audio
   id="crawlerScream"
   src="587354__breviceps__jumpscare-scream.wav"
@@ -464,13 +465,18 @@ function startCrawlerEncounter() {
   encounterRunning = true;
   document.getElementById("arrows").innerHTML = "";
 
-  // Reproducir el grito al entrar
-  crawlerScream.currentTime = 0;
-  crawlerScream.play().catch(error => {
-    console.log("No se pudo reproducir el grito:", error);
-  });
+  // Grito en el segundo 7
+  setTimeout(() => {
 
-  // Mantener el envío al vídeo después de 9 segundos
+    crawlerScream.currentTime = 0;
+
+    crawlerScream.play().catch(error => {
+      console.log("No se pudo reproducir el grito:", error);
+    });
+
+  }, 7000);
+
+  // Vídeo en el segundo 9
   setTimeout(() => {
     window.location.href = crawlerVideo;
   }, 9000);
