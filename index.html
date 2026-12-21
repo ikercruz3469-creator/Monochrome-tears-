@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,7 +6,9 @@
 <title>Monochrome Tears</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -86,7 +87,7 @@ body {
 <div id="warning">
   <h1>MONOCHROME TEARS</h1>
   <p>⚠️ ADVERTENCIA</p>
-  <p>Juega con el teléfono acostado...<br>o verás.</p>
+  <p>Juega con el teléfono en vertical...<br>o verás.</p>
   <button onclick="startGame()">CONTINUAR</button>
 </div>
 
@@ -94,11 +95,22 @@ body {
   <div class="arrows" id="arrows"></div>
 </div>
 
+<audio
+  id="shopMusic"
+  src="tienda.mp3"
+  loop
+  preload="auto">
+</audio>
+
 <script>
+
 const rooms = {
+
   inicio: {
     image: "IMG_20261219_233056.jpg",
-    exits: [["➡", "pasillo"]]
+    exits: [
+      ["➡", "pasillo"]
+    ]
   },
 
   pasillo: {
@@ -112,7 +124,9 @@ const rooms = {
 
   crawler: {
     image: "lv_0_20261220163458.jpg",
-    exits: [["⬅", "pasillo"]]
+    exits: [
+      ["⬅", "pasillo"]
+    ]
   },
 
   sala: {
@@ -125,58 +139,105 @@ const rooms = {
 
   tienda: {
     image: "lv_0_20261221004819.jpg",
-    exits: [["⬅", "sala"]]
+    exits: [
+      ["⬅", "sala"]
+    ]
   }
+
 };
 
 let current = "inicio";
 let encounterRunning = false;
 
 const crawlerVideo =
-  "https://youtu.be/9XHGbpCUDLg?si=zmstXmTZ0SV5NsZU";
+"https://youtu.be/9XHGbpCUDLg?si=zmstXmTZ0SV5NsZU";
+
+const shopMusic = document.getElementById("shopMusic");
 
 function startGame() {
+
   document.getElementById("warning").style.display = "none";
+
   showRoom();
+
 }
 
 function showRoom() {
+
   const room = rooms[current];
 
   document.getElementById("room").style.backgroundImage =
     `url('${room.image}')`;
 
   const arrows = document.getElementById("arrows");
+
   arrows.innerHTML = "";
 
+  // Música exclusiva de la tienda
+
+  if (current === "tienda") {
+
+    if (shopMusic.paused) {
+
+      shopMusic.play().catch(error => {
+        console.log("Error al reproducir la música:", error);
+      });
+
+    }
+
+  } else {
+
+    shopMusic.pause();
+    shopMusic.currentTime = 0;
+
+  }
+
+  // Encuentro Crawler
+
   if (current === "crawler") {
+
     startCrawlerEncounter();
+
     return;
+
   }
 
   room.exits.forEach(([symbol, destination]) => {
+
     const button = document.createElement("button");
+
     button.textContent = symbol;
 
     button.onclick = () => {
+
       current = destination;
+
       showRoom();
+
     };
 
     arrows.appendChild(button);
+
   });
+
 }
 
 function startCrawlerEncounter() {
+
   if (encounterRunning) return;
 
   encounterRunning = true;
+
   document.getElementById("arrows").innerHTML = "";
 
   setTimeout(() => {
+
     window.location.href = crawlerVideo;
+
   }, 9000);
+
 }
+
 </script>
 
 </body>
