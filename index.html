@@ -12,7 +12,7 @@
 
 body {
   margin: 0;
-  background: #000;
+  background: black;
   overflow: hidden;
   font-family: Arial, sans-serif;
 }
@@ -21,18 +21,18 @@ body {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background: #111;
   background-size: cover;
   background-position: center;
   position: relative;
   overflow: hidden;
 }
 
+/* Advertencia */
 #warning {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #000;
+  background: black;
   color: white;
   display: flex;
   flex-direction: column;
@@ -43,83 +43,68 @@ body {
 }
 
 #warning h1 {
-  font-size: 27px;
   letter-spacing: 5px;
 }
 
-#warning p {
-  font-size: 18px;
-  line-height: 1.6;
-}
-
 #warning button {
-  margin-top: 25px;
   padding: 14px 35px;
   background: white;
-  color: black;
   border: none;
-  font-size: 16px;
 }
 
-/* Flechas */
-.arrows {
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  z-index: 10;
-}
-
-.arrows button {
-  width: 55px;
-  height: 55px;
-  background: #000b;
-  color: white;
-  border: 1px solid white;
-  border-radius: 50%;
-  font-size: 25px;
-}
-
-/* Dinero */
+/* Monedas */
 #money {
   display: none;
   position: absolute;
   top: 15px;
   right: 15px;
+  z-index: 15;
   color: white;
   background: #000d;
   border: 1px solid white;
-  padding: 10px 14px;
-  font-size: 17px;
-  z-index: 8;
+  padding: 12px;
+  font-size: 18px;
 }
 
-/* Objetos de la tienda */
+/* Vendedor detrás de los objetos */
+#vendor {
+  display: none;
+  position: absolute;
+  width: 65%;
+  max-width: 300px;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#vendor img {
+  width: 100%;
+  display: block;
+}
+
+/* Productos delante del vendedor */
 #shopItems {
   display: none;
   position: absolute;
-  top: 68%;
-  left: 0;
-  width: 100%;
-  transform: translateY(-50%);
-  justify-content: center;
-  gap: 20px;
   z-index: 5;
+  width: 100%;
+  left: 0;
+  bottom: 17%;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
 }
 
 .shopItem {
-  width: 125px;
-  min-height: 145px;
-  padding: 8px;
-  background: #000d;
-  color: white;
-  border: 1px solid white;
+  width: 135px;
+  min-height: 155px;
+  padding: 9px;
   text-align: center;
-  cursor: pointer;
+  color: white;
+  background: #000e;
+  border: 1px solid white;
 }
 
 .shopItem img {
@@ -134,52 +119,70 @@ body {
 }
 
 .shopItem button {
+  width: 100%;
+  padding: 9px 3px;
   background: white;
   color: black;
   border: none;
-  padding: 7px;
-  width: 100%;
   font-weight: bold;
 }
 
+.shopItem button:disabled {
+  background: #777;
+  color: white;
+}
+
 .shopItem.sold {
-  opacity: 0.5;
-}
-
-/* Vendedor */
-#vendor {
-  display: none;
-  position: absolute;
-  width: 45%;
-  max-width: 260px;
-  left: 50%;
-  top: 42%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  pointer-events: none;
-}
-
-#vendor img {
-  width: 100%;
-  display: block;
+  opacity: .65;
 }
 
 /* Diálogo */
 #dialogue {
   display: none;
   position: absolute;
+  z-index: 12;
+  top: 15%;
   left: 50%;
-  bottom: 115px;
   transform: translateX(-50%);
   width: 85%;
   max-width: 350px;
-  padding: 15px;
+  padding: 13px;
   background: #000e;
+  border: 1px solid white;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* Flechas */
+.arrows {
+  position: absolute;
+  z-index: 20;
+  bottom: 15px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.arrows button {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #000c;
   color: white;
   border: 1px solid white;
-  text-align: center;
-  font-size: 18px;
-  z-index: 9;
+  font-size: 25px;
+}
+
+@media (max-width: 380px) {
+  .shopItem {
+    width: 115px;
+  }
+
+  #shopItems {
+    gap: 8px;
+  }
 }
 </style>
 </head>
@@ -197,29 +200,35 @@ body {
 
   <div id="money">🪙 214</div>
 
+  <!-- Vendedor detrás -->
   <div id="vendor">
-    <img
-      id="vendorImage"
-      src="IMG_20261220_014804.jpg"
-      alt="Vendedor">
+    <img id="vendorImage"
+         src="IMG_20261220_014804.jpg"
+         alt="Vendedor">
   </div>
 
+  <!-- Diálogo -->
   <div id="dialogue"></div>
 
+  <!-- Objetos delante -->
   <div id="shopItems">
 
     <div class="shopItem" id="envelopeItem">
       <img src="IMG_20261221_015406.jpg" alt="Sobre">
       <p>Sobre</p>
       <p>10 monedas</p>
-      <button onclick="buyItem('envelope')">COMPRAR</button>
+      <button onclick="buyItem('envelope')">
+        COMPRAR
+      </button>
     </div>
 
     <div class="shopItem" id="medalItem">
       <img src="IMG_20261221_015553.jpg" alt="Medalla">
       <p>Medalla</p>
       <p>15 monedas</p>
-      <button onclick="buyItem('medal')">COMPRAR</button>
+      <button onclick="buyItem('medal')">
+        COMPRAR
+      </button>
     </div>
 
   </div>
@@ -241,9 +250,7 @@ const rooms = {
 
   inicio: {
     image: "IMG_20261219_233056.jpg",
-    exits: [
-      ["➡", "pasillo"]
-    ]
+    exits: [["➡", "pasillo"]]
   },
 
   pasillo: {
@@ -257,9 +264,7 @@ const rooms = {
 
   crawler: {
     image: "lv_0_20261220163458.jpg",
-    exits: [
-      ["⬅", "pasillo"]
-    ]
+    exits: [["⬅", "pasillo"]]
   },
 
   sala: {
@@ -272,26 +277,20 @@ const rooms = {
 
   tienda: {
     image: "lv_0_20261221004819.jpg",
-    exits: [
-      ["⬅", "sala"]
-    ]
+    exits: [["⬅", "sala"]]
   }
 
 };
 
 let current = "inicio";
+let money = 214;
 let encounterRunning = false;
 
-// Dinero inicial
-let money = 214;
-
-// Registro de compras
-let purchased = {
+const purchased = {
   envelope: false,
   medal: false
 };
 
-// Precios
 const prices = {
   envelope: 10,
   medal: 15
@@ -310,32 +309,42 @@ const crawlerVideo =
 let mouthAnimation = null;
 let dialogueTimers = [];
 
+function startGame() {
+  document.getElementById("warning").style.display = "none";
+  showRoom();
+}
+
 function updateMoney() {
   moneyDisplay.textContent = "🪙 " + money;
 }
 
 function updateItems() {
 
-  const envelope = document.getElementById("envelopeItem");
-  const medal = document.getElementById("medalItem");
+  for (const item of ["envelope", "medal"]) {
 
-  if (purchased.envelope) {
-    envelope.classList.add("sold");
-    envelope.querySelector("button").textContent = "COMPRADO";
-    envelope.querySelector("button").disabled = true;
-  }
+    const element = document.getElementById(
+      item === "envelope" ? "envelopeItem" : "medalItem"
+    );
 
-  if (purchased.medal) {
-    medal.classList.add("sold");
-    medal.querySelector("button").textContent = "COMPRADO";
-    medal.querySelector("button").disabled = true;
+    const button = element.querySelector("button");
+
+    if (purchased[item]) {
+      element.classList.add("sold");
+      button.textContent = "COMPRADO";
+      button.disabled = true;
+    } else {
+      element.classList.remove("sold");
+      button.textContent = "COMPRAR";
+      button.disabled = false;
+    }
+
   }
 
 }
 
 function clearVendorDialogue() {
 
-  dialogueTimers.forEach(timer => clearTimeout(timer));
+  dialogueTimers.forEach(clearTimeout);
   dialogueTimers = [];
 
   if (mouthAnimation) {
@@ -347,11 +356,6 @@ function clearVendorDialogue() {
   dialogue.style.display = "none";
   vendorImage.src = "IMG_20261220_014804.jpg";
 
-}
-
-function startGame() {
-  document.getElementById("warning").style.display = "none";
-  showRoom();
 }
 
 function showRoom() {
@@ -368,23 +372,25 @@ function showRoom() {
 
   if (current === "tienda") {
 
-    shopMusic.play().catch(error => {
-      console.log("Error al reproducir música:", error);
-    });
-
-    moneyDisplay.style.display = "block";
+    vendor.style.display = "block";
     shopItems.style.display = "flex";
+    moneyDisplay.style.display = "block";
 
     updateMoney();
     updateItems();
+
+    shopMusic.play().catch(error => {
+      console.log("No se pudo reproducir la música:", error);
+    });
 
   } else {
 
     shopMusic.pause();
     shopMusic.currentTime = 0;
 
-    moneyDisplay.style.display = "none";
+    vendor.style.display = "none";
     shopItems.style.display = "none";
+    moneyDisplay.style.display = "none";
 
   }
 
@@ -409,7 +415,6 @@ function showRoom() {
 
 }
 
-// Comprar objetos
 function buyItem(item) {
 
   if (current !== "tienda") return;
@@ -422,11 +427,9 @@ function buyItem(item) {
     return;
   }
 
-  const confirmed = confirm(
-    "¿Quieres comprar este objeto por " + price + " monedas?"
-  );
-
-  if (!confirmed) return;
+  if (!confirm("¿Comprar por " + price + " monedas?")) {
+    return;
+  }
 
   money -= price;
   purchased[item] = true;
@@ -434,12 +437,10 @@ function buyItem(item) {
   updateMoney();
   updateItems();
 
-  // El vendedor agradece la compra
   startVendorDialogue();
 
 }
 
-// El vendedor habla después de comprar
 function startVendorDialogue() {
 
   clearVendorDialogue();
@@ -465,28 +466,26 @@ function startVendorDialogue() {
   }, 220);
 
   dialogueTimers.push(setTimeout(() => {
-
-    if (current !== "tienda") return;
-
-    dialogue.textContent = "Thank you for your purchase";
-
+    if (current === "tienda") {
+      dialogue.textContent = "Thank you for your purchase";
+    }
   }, 2500));
 
   dialogueTimers.push(setTimeout(() => {
-
     clearVendorDialogue();
 
+    if (current === "tienda") {
+      vendor.style.display = "block";
+    }
   }, 5000));
 
 }
 
-// Encuentro Crawler
 function startCrawlerEncounter() {
 
   if (encounterRunning) return;
 
   encounterRunning = true;
-
   document.getElementById("arrows").innerHTML = "";
 
   setTimeout(() => {
