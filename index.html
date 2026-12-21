@@ -19,6 +19,7 @@ body {
 
 #room {
   width: 100vw;
+  height: 100vh;
   height: 100dvh;
   background: #111;
   background-size: cover;
@@ -60,16 +61,17 @@ body {
   font-size: 16px;
 }
 
+/* Flechas */
 .arrows {
   position: absolute;
-  bottom: 25px;
+  bottom: 20px;
   left: 0;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 30px;
-  z-index: 5;
+  z-index: 10;
 }
 
 .arrows button {
@@ -82,6 +84,68 @@ body {
   font-size: 25px;
 }
 
+/* Dinero */
+#money {
+  display: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  background: #000d;
+  border: 1px solid white;
+  padding: 10px 14px;
+  font-size: 17px;
+  z-index: 8;
+}
+
+/* Objetos de la tienda */
+#shopItems {
+  display: none;
+  position: absolute;
+  top: 68%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  justify-content: center;
+  gap: 20px;
+  z-index: 5;
+}
+
+.shopItem {
+  width: 125px;
+  min-height: 145px;
+  padding: 8px;
+  background: #000d;
+  color: white;
+  border: 1px solid white;
+  text-align: center;
+  cursor: pointer;
+}
+
+.shopItem img {
+  width: 100%;
+  height: 85px;
+  object-fit: contain;
+}
+
+.shopItem p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.shopItem button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 7px;
+  width: 100%;
+  font-weight: bold;
+}
+
+.shopItem.sold {
+  opacity: 0.5;
+}
+
 /* Vendedor */
 #vendor {
   display: none;
@@ -89,7 +153,7 @@ body {
   width: 45%;
   max-width: 260px;
   left: 50%;
-  top: 50%;
+  top: 42%;
   transform: translate(-50%, -50%);
   z-index: 3;
   pointer-events: none;
@@ -100,11 +164,12 @@ body {
   display: block;
 }
 
+/* Diálogo */
 #dialogue {
   display: none;
   position: absolute;
   left: 50%;
-  bottom: 125px;
+  bottom: 115px;
   transform: translateX(-50%);
   width: 85%;
   max-width: 350px;
@@ -114,7 +179,7 @@ body {
   border: 1px solid white;
   text-align: center;
   font-size: 18px;
-  z-index: 6;
+  z-index: 9;
 }
 </style>
 </head>
@@ -129,13 +194,38 @@ body {
 </div>
 
 <div id="room">
+
+  <div id="money">🪙 214</div>
+
   <div id="vendor">
-    <img id="vendorImage" src="IMG_20261220_014804.jpg">
+    <img
+      id="vendorImage"
+      src="IMG_20261220_014804.jpg"
+      alt="Vendedor">
   </div>
 
   <div id="dialogue"></div>
 
+  <div id="shopItems">
+
+    <div class="shopItem" id="envelopeItem">
+      <img src="IMG_20261221_015406.jpg" alt="Sobre">
+      <p>Sobre</p>
+      <p>10 monedas</p>
+      <button onclick="buyItem('envelope')">COMPRAR</button>
+    </div>
+
+    <div class="shopItem" id="medalItem">
+      <img src="IMG_20261221_015553.jpg" alt="Medalla">
+      <p>Medalla</p>
+      <p>15 monedas</p>
+      <button onclick="buyItem('medal')">COMPRAR</button>
+    </div>
+
+  </div>
+
   <div class="arrows" id="arrows"></div>
+
 </div>
 
 <audio
@@ -146,10 +236,14 @@ body {
 </audio>
 
 <script>
+
 const rooms = {
+
   inicio: {
     image: "IMG_20261219_233056.jpg",
-    exits: [["➡", "pasillo"]]
+    exits: [
+      ["➡", "pasillo"]
+    ]
   },
 
   pasillo: {
@@ -163,7 +257,9 @@ const rooms = {
 
   crawler: {
     image: "lv_0_20261220163458.jpg",
-    exits: [["⬅", "pasillo"]]
+    exits: [
+      ["⬅", "pasillo"]
+    ]
   },
 
   sala: {
@@ -176,29 +272,81 @@ const rooms = {
 
   tienda: {
     image: "lv_0_20261221004819.jpg",
-    exits: [["⬅", "sala"]]
+    exits: [
+      ["⬅", "sala"]
+    ]
   }
+
 };
 
 let current = "inicio";
 let encounterRunning = false;
-let dialogueTimers = [];
 
-const crawlerVideo =
-"https://youtu.be/9XHGbpCUDLg?si=zmstXmTZ0SV5NsZU";
+// Dinero inicial
+let money = 214;
+
+// Registro de compras
+let purchased = {
+  envelope: false,
+  medal: false
+};
+
+// Precios
+const prices = {
+  envelope: 10,
+  medal: 15
+};
 
 const shopMusic = document.getElementById("shopMusic");
 const vendor = document.getElementById("vendor");
 const vendorImage = document.getElementById("vendorImage");
 const dialogue = document.getElementById("dialogue");
+const moneyDisplay = document.getElementById("money");
+const shopItems = document.getElementById("shopItems");
+
+const crawlerVideo =
+"https://youtu.be/9XHGbpCUDLg?si=zmstXmTZ0SV5NsZU";
+
+let mouthAnimation = null;
+let dialogueTimers = [];
+
+function updateMoney() {
+  moneyDisplay.textContent = "🪙 " + money;
+}
+
+function updateItems() {
+
+  const envelope = document.getElementById("envelopeItem");
+  const medal = document.getElementById("medalItem");
+
+  if (purchased.envelope) {
+    envelope.classList.add("sold");
+    envelope.querySelector("button").textContent = "COMPRADO";
+    envelope.querySelector("button").disabled = true;
+  }
+
+  if (purchased.medal) {
+    medal.classList.add("sold");
+    medal.querySelector("button").textContent = "COMPRADO";
+    medal.querySelector("button").disabled = true;
+  }
+
+}
 
 function clearVendorDialogue() {
+
   dialogueTimers.forEach(timer => clearTimeout(timer));
   dialogueTimers = [];
+
+  if (mouthAnimation) {
+    clearInterval(mouthAnimation);
+    mouthAnimation = null;
+  }
 
   vendor.style.display = "none";
   dialogue.style.display = "none";
   vendorImage.src = "IMG_20261220_014804.jpg";
+
 }
 
 function startGame() {
@@ -207,6 +355,7 @@ function startGame() {
 }
 
 function showRoom() {
+
   const room = rooms[current];
 
   document.getElementById("room").style.backgroundImage =
@@ -218,14 +367,25 @@ function showRoom() {
   clearVendorDialogue();
 
   if (current === "tienda") {
+
     shopMusic.play().catch(error => {
-      console.log("No se pudo reproducir la música:", error);
+      console.log("Error al reproducir música:", error);
     });
 
-    startVendorDialogue();
+    moneyDisplay.style.display = "block";
+    shopItems.style.display = "flex";
+
+    updateMoney();
+    updateItems();
+
   } else {
+
     shopMusic.pause();
     shopMusic.currentTime = 0;
+
+    moneyDisplay.style.display = "none";
+    shopItems.style.display = "none";
+
   }
 
   if (current === "crawler") {
@@ -234,6 +394,7 @@ function showRoom() {
   }
 
   room.exits.forEach(([symbol, destination]) => {
+
     const button = document.createElement("button");
     button.textContent = symbol;
 
@@ -243,21 +404,56 @@ function showRoom() {
     };
 
     arrows.appendChild(button);
+
   });
+
 }
 
+// Comprar objetos
+function buyItem(item) {
+
+  if (current !== "tienda") return;
+  if (purchased[item]) return;
+
+  const price = prices[item];
+
+  if (money < price) {
+    alert("No tienes suficientes monedas.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "¿Quieres comprar este objeto por " + price + " monedas?"
+  );
+
+  if (!confirmed) return;
+
+  money -= price;
+  purchased[item] = true;
+
+  updateMoney();
+  updateItems();
+
+  // El vendedor agradece la compra
+  startVendorDialogue();
+
+}
+
+// El vendedor habla después de comprar
 function startVendorDialogue() {
+
+  clearVendorDialogue();
+
   vendor.style.display = "block";
   dialogue.style.display = "block";
 
-  // El vendedor comienza hablando.
   vendorImage.src = "IMG_20261220_014833.jpg";
   dialogue.textContent = "Gracias por comprar";
 
-  // Cambia la boca mientras habla.
-  const mouthAnimation = setInterval(() => {
+  mouthAnimation = setInterval(() => {
+
     if (current !== "tienda") {
-      clearInterval(mouthAnimation);
+      clearVendorDialogue();
       return;
     }
 
@@ -265,33 +461,40 @@ function startVendorDialogue() {
       vendorImage.src.includes("014833")
       ? "IMG_20261220_014804.jpg"
       : "IMG_20261220_014833.jpg";
+
   }, 220);
 
   dialogueTimers.push(setTimeout(() => {
+
     if (current !== "tienda") return;
+
     dialogue.textContent = "Thank you for your purchase";
+
   }, 2500));
 
   dialogueTimers.push(setTimeout(() => {
-    clearInterval(mouthAnimation);
 
-    if (current !== "tienda") return;
+    clearVendorDialogue();
 
-    vendorImage.src = "IMG_20261220_014804.jpg";
-    dialogue.style.display = "none";
   }, 5000));
+
 }
 
+// Encuentro Crawler
 function startCrawlerEncounter() {
+
   if (encounterRunning) return;
 
   encounterRunning = true;
+
   document.getElementById("arrows").innerHTML = "";
 
   setTimeout(() => {
     window.location.href = crawlerVideo;
   }, 9000);
+
 }
+
 </script>
 
 </body>
