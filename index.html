@@ -6,9 +6,7 @@
 <title>Monochrome Tears</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,7 +25,6 @@ body {
   overflow: hidden;
 }
 
-/* Advertencia */
 #warning {
   position: fixed;
   inset: 0;
@@ -42,9 +39,7 @@ body {
   padding: 25px;
 }
 
-#warning h1 {
-  letter-spacing: 5px;
-}
+#warning h1 { letter-spacing: 5px; }
 
 #warning button {
   padding: 14px 35px;
@@ -52,7 +47,6 @@ body {
   border: none;
 }
 
-/* Monedas */
 #money {
   display: none;
   position: absolute;
@@ -66,7 +60,6 @@ body {
   font-size: 18px;
 }
 
-/* Vendedor detrás de los objetos */
 #vendor {
   display: none;
   position: absolute;
@@ -84,7 +77,6 @@ body {
   display: block;
 }
 
-/* Productos delante del vendedor */
 #shopItems {
   display: none;
   position: absolute;
@@ -132,11 +124,8 @@ body {
   color: white;
 }
 
-.shopItem.sold {
-  opacity: .65;
-}
+.shopItem.sold { opacity: .65; }
 
-/* Diálogo */
 #dialogue {
   display: none;
   position: absolute;
@@ -154,7 +143,6 @@ body {
   font-size: 17px;
 }
 
-/* Flechas */
 .arrows {
   position: absolute;
   z-index: 20;
@@ -176,13 +164,8 @@ body {
 }
 
 @media (max-width: 380px) {
-  .shopItem {
-    width: 115px;
-  }
-
-  #shopItems {
-    gap: 8px;
-  }
+  .shopItem { width: 115px; }
+  #shopItems { gap: 8px; }
 }
 </style>
 </head>
@@ -200,35 +183,28 @@ body {
 
   <div id="money">🪙 214</div>
 
-  <!-- Vendedor detrás -->
   <div id="vendor">
     <img id="vendorImage"
          src="IMG_20261220_014804.jpg"
          alt="Vendedor">
   </div>
 
-  <!-- Diálogo -->
   <div id="dialogue"></div>
 
-  <!-- Objetos delante -->
   <div id="shopItems">
 
     <div class="shopItem" id="envelopeItem">
       <img src="IMG_20261221_015406.jpg" alt="Sobre">
       <p>Sobre</p>
       <p>10 monedas</p>
-      <button onclick="buyItem('envelope')">
-        COMPRAR
-      </button>
+      <button onclick="buyItem('envelope')">COMPRAR</button>
     </div>
 
     <div class="shopItem" id="medalItem">
       <img src="IMG_20261221_015553.jpg" alt="Medalla">
       <p>Medalla</p>
       <p>15 monedas</p>
-      <button onclick="buyItem('medal')">
-        COMPRAR
-      </button>
+      <button onclick="buyItem('medal')">COMPRAR</button>
     </div>
 
   </div>
@@ -241,6 +217,13 @@ body {
   id="shopMusic"
   src="MERRYWEATHER'S%20THEME%20_%20Bear%20(Alpha)%20-%20Downloaded%20from%20Zolotube.com.mp3"
   loop
+  preload="auto">
+</audio>
+
+<!-- SONIDO DEL CRAWLER -->
+<audio
+  id="crawlerScream"
+  src="587354__breviceps__jumpscare-scream.wav"
   preload="auto">
 </audio>
 
@@ -297,6 +280,7 @@ const prices = {
 };
 
 const shopMusic = document.getElementById("shopMusic");
+const crawlerScream = document.getElementById("crawlerScream");
 const vendor = document.getElementById("vendor");
 const vendorImage = document.getElementById("vendorImage");
 const dialogue = document.getElementById("dialogue");
@@ -337,9 +321,7 @@ function updateItems() {
       button.textContent = "COMPRAR";
       button.disabled = false;
     }
-
   }
-
 }
 
 function clearVendorDialogue() {
@@ -355,7 +337,6 @@ function clearVendorDialogue() {
   vendor.style.display = "none";
   dialogue.style.display = "none";
   vendorImage.src = "IMG_20261220_014804.jpg";
-
 }
 
 function showRoom() {
@@ -391,7 +372,6 @@ function showRoom() {
     vendor.style.display = "none";
     shopItems.style.display = "none";
     moneyDisplay.style.display = "none";
-
   }
 
   if (current === "crawler") {
@@ -410,9 +390,7 @@ function showRoom() {
     };
 
     arrows.appendChild(button);
-
   });
-
 }
 
 function buyItem(item) {
@@ -438,7 +416,6 @@ function buyItem(item) {
   updateItems();
 
   startVendorDialogue();
-
 }
 
 function startVendorDialogue() {
@@ -478,7 +455,6 @@ function startVendorDialogue() {
       vendor.style.display = "block";
     }
   }, 5000));
-
 }
 
 function startCrawlerEncounter() {
@@ -488,10 +464,16 @@ function startCrawlerEncounter() {
   encounterRunning = true;
   document.getElementById("arrows").innerHTML = "";
 
+  // Reproducir el grito al entrar
+  crawlerScream.currentTime = 0;
+  crawlerScream.play().catch(error => {
+    console.log("No se pudo reproducir el grito:", error);
+  });
+
+  // Mantener el envío al vídeo después de 9 segundos
   setTimeout(() => {
     window.location.href = crawlerVideo;
   }, 9000);
-
 }
 
 </script>
