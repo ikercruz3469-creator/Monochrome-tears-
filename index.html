@@ -7,9 +7,7 @@
 <title>Monochrome Tears</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -58,7 +56,6 @@ body {
   color: black;
   border: none;
   font-size: 16px;
-  cursor: pointer;
 }
 
 .arrows {
@@ -81,6 +78,18 @@ body {
   border-radius: 50%;
   font-size: 25px;
 }
+
+#message {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 25px;
+  background: #0005;
+  z-index: 10;
+}
 </style>
 </head>
 
@@ -97,13 +106,13 @@ body {
   <div class="arrows" id="arrows"></div>
 </div>
 
+<div id="message">...</div>
+
 <script>
 const rooms = {
   inicio: {
     image: "IMG_20261219_233056.jpg",
-    exits: [
-      ["➡", "pasillo"]
-    ]
+    exits: [["➡", "pasillo"]]
   },
 
   pasillo: {
@@ -117,9 +126,7 @@ const rooms = {
 
   crawler: {
     image: "lv_0_20261220163458.jpg",
-    exits: [
-      ["⬅", "pasillo"]
-    ]
+    exits: [["⬅", "pasillo"]]
   },
 
   sala: {
@@ -132,13 +139,16 @@ const rooms = {
 
   tienda: {
     image: "NOMBRE_DE_LA_QUINTA_FOTO.jpg",
-    exits: [
-      ["⬅", "sala"]
-    ]
+    exits: [["⬅", "sala"]]
   }
 };
 
 let current = "inicio";
+let encounterRunning = false;
+
+// Añadiremos aquí las direcciones correctas.
+const crawlerVideo = "https://youtu.be/9XHGbpCUDLg?si=04jIVFW7jAiirmMj";
+const crawlerSound = "NOMBRE_DEL_SONIDO.mp3";
 
 function startGame() {
   document.getElementById("warning").style.display = "none";
@@ -149,22 +159,64 @@ function showRoom() {
   const room = rooms[current];
 
   document.getElementById("room").style.backgroundImage =
-    room.image ? `url('${room.image}')` : "none";
+    `url('${room.image}')`;
 
   const arrows = document.getElementById("arrows");
   arrows.innerHTML = "";
+
+  if (current === "crawler") {
+    startCrawlerEncounter();
+    return;
+  }
 
   room.exits.forEach(([symbol, destination]) => {
     const button = document.createElement("button");
     button.textContent = symbol;
 
     button.onclick = () => {
-      current = destination;
-      showRoom();
+      if (destination === "crawler") {
+        const tab = window.open("about:blank", "_blank");
+        current = destination;
+        showRoom();
+        startCrawlerEncounter(tab);
+      } else {
+        current = destination;
+        showRoom();
+      }
     };
 
     arrows.appendChild(button);
   });
+}
+
+function startCrawlerEncounter(tab = null) {
+  if (encounterRunning) return;
+  encounterRunning = true;
+
+  const message = document.getElementById("message");
+  message.style.display = "flex";
+
+  // El encuentro dura 9 segundos.
+  setTimeout(() => {
+    // Sonido inquietante en el segundo 7.
+    if (crawlerSound !== "NOMBRE_DEL_SONIDO.mp3") {
+      const sound = new Audio(crawlerSound);
+      sound.play().catch(() => {});
+    }
+  }, 7000);
+
+  setTimeout(() => {
+    message.style.display = "none";
+    encounterRunning = false;
+
+    if (tab && crawlerVideo !== "PEGA_AQUI_EL_ENLACE_DE_YOUTUBE") {
+      tab.location.href = crawlerVideo;
+    } else if (tab) {
+      tab.close();
+    }
+
+    showRoom();
+  }, 9000);
 }
 </script>
 
