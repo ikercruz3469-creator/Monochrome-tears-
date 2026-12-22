@@ -489,15 +489,16 @@ function startCrawlerEncounter() {
   encounterRunning = true;
   document.getElementById("arrows").innerHTML = "";
 
-  // Segundo 7: cara en pantalla y grito
+  // Segundo 7: iniciar el grito y mostrar la cara
   setTimeout(() => {
-
-    crawlerJumpscare.style.display = "block";
 
     crawlerScream.currentTime = 0;
 
-    crawlerScream.play().catch(error => {
-      console.log("No se pudo reproducir el grito:", error);
+    crawlerScream.play().then(() => {
+      crawlerJumpscare.style.display = "block";
+    }).catch(error => {
+      console.log("Error al reproducir el grito:", error);
+      crawlerJumpscare.style.display = "block";
     });
 
   }, 7000);
