@@ -163,6 +163,20 @@ body {
   font-size: 25px;
 }
 
+/* Cara del Crawler a pantalla completa */
+#crawlerJumpscare {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  object-fit: cover;
+  object-position: center;
+  z-index: 999;
+  background: black;
+}
+
 @media (max-width: 380px) {
   .shopItem { width: 115px; }
   #shopItems { gap: 8px; }
@@ -213,6 +227,12 @@ body {
 
 </div>
 
+<!-- Cara del Crawler -->
+<img
+  id="crawlerJumpscare"
+  src="lv_0_20261222011826.jpg"
+  alt="Crawler">
+
 <!-- Música de la tienda -->
 <audio
   id="shopMusic"
@@ -225,7 +245,8 @@ body {
 <audio
   id="crawlerScream"
   src="587354__breviceps__jumpscare-scream.wav"
-  preload="auto">
+  preload="auto"
+  playsinline>
 </audio>
 
 <script>
@@ -282,6 +303,9 @@ const prices = {
 
 const shopMusic = document.getElementById("shopMusic");
 const crawlerScream = document.getElementById("crawlerScream");
+const crawlerJumpscare =
+  document.getElementById("crawlerJumpscare");
+
 const vendor = document.getElementById("vendor");
 const vendorImage = document.getElementById("vendorImage");
 const dialogue = document.getElementById("dialogue");
@@ -465,8 +489,10 @@ function startCrawlerEncounter() {
   encounterRunning = true;
   document.getElementById("arrows").innerHTML = "";
 
-  // Grito en el segundo 7
+  // Segundo 7: cara en pantalla y grito
   setTimeout(() => {
+
+    crawlerJumpscare.style.display = "block";
 
     crawlerScream.currentTime = 0;
 
@@ -476,7 +502,7 @@ function startCrawlerEncounter() {
 
   }, 7000);
 
-  // Vídeo en el segundo 9
+  // Segundo 9: abrir vídeo
   setTimeout(() => {
     window.location.href = crawlerVideo;
   }, 9000);
